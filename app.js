@@ -14,7 +14,7 @@ const DASH = [['overview', 'Overview'], ['settings', 'Instance settings'], ['ass
 const $app = document.getElementById('app');
 const store = sessionStorage;
 const authed = () => store.getItem('demo-auth') === '1';
-const company = () => COMPANIES.find((c) => c.id === store.getItem('demo-company'));
+const company = () => COMPANIES.find((c) => c.id === store.getItem('demo-company')) || COMPANIES[0];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const money = (n) => `${n.toFixed(2).replace('.', ',')} USD`;
 const num = (n) => n.toLocaleString('es-CO');
@@ -29,7 +29,7 @@ function login() {
     <label class="field">Correo<input class="input" type="email" placeholder="tu@empresa.com"></label>
     <label class="field">Contraseña<input class="input" type="password" placeholder="••••••••"></label>
     <button class="btn" style="justify-content:center">Entrar</button></form></div></div>`;
-  document.getElementById('f').onsubmit = (e) => { e.preventDefault(); store.setItem('demo-auth', '1'); store.removeItem('demo-company'); location.hash = '#/overview'; };
+  document.getElementById('f').onsubmit = (e) => { e.preventDefault(); store.setItem('demo-auth', '1'); location.hash = '#/overview'; };
 }
 
 function topBar(active, c) {
@@ -42,31 +42,26 @@ function dashShell(route, body) {
   const c = company();
   $app.innerHTML = `<div class="page">${ribbon}<header class="topBar">${logo}<span class="pill" style="margin-inline-start:var(--space-3)">${c && c.plan === 'Trial' ? '14 días de prueba restantes' : c ? 'Plan ' + esc(c.plan) : 'Sin empresa'}</span><span style="margin-inline-end:auto"></span>${c ? '<a class="btn" href="#/billing">Upgrade plan</a>' : ''}<button class="btn ghost" id="out">Salir</button></header>
   <div class="dash"><aside class="side">
-    <select class="select" id="co" aria-label="Empresa"><option value="">Seleccionar empresa…</option>${COMPANIES.map((x) => `<option value="${x.id}" ${c && c.id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
     ${DASH.map(([k, l]) => `<a class="link ${k === route ? 'active' : ''}" href="#/${k}">${l}</a>`).join('')}
-    <div class="sep"></div><a class="link" href="#/docs">Help &amp; resources</a><div class="who">Tema <span class="seg" id="theme"><span data-t="system">System</span><span data-t="light">Light</span><span data-t="dark" class="on">Dark</span></span></div></aside>
+    <div class="spacer"></div><div class="sep"></div><a class="link ${route === 'insights' ? 'active' : ''}" href="#/insights">Insights</a><a class="link" href="#/docs">Documentación</a><div class="who">Tema <span class="seg" id="theme"><span data-t="system">System</span><span data-t="light">Light</span><span data-t="dark" class="on">Dark</span></span></div></aside>
     <div class="main">${body}<footer class="foot2"><a href="#/docs">Status page</a><a href="#/docs">Impressum</a><a href="#/docs">Privacy Policy</a><a href="#/docs">Terms of Service</a></footer></div></div></div>`;
   document.querySelectorAll('#theme span').forEach((el) => (el.onclick = () => { const t = el.dataset.t; document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t; document.querySelectorAll('#theme span').forEach((x) => x.classList.toggle('on', x === el)); }));
-  document.getElementById('co').onchange = (e) => { e.target.value ? store.setItem('demo-company', e.target.value) : store.removeItem('demo-company'); render(); };
   document.getElementById('out').onclick = () => { store.clear(); location.hash = '#/login'; };
 }
 
 const head = (t, p, extra = '') => `<div class="head"><div><h1>${t}</h1><p>${p}</p></div>${extra}</div>`;
 
-function needCompany(route, title) {
-  dashShell(route, `${head(title, 'Elige la empresa con la que quieres trabajar.')}
-    <div class="grid">${COMPANIES.map((c) => `<button class="card pick" data-id="${c.id}"><div class="cardHead">${ring(c.name, c.c, 'ACTIVE')}<div><h3 class="title">${esc(c.name)}</h3><span class="sub">${c.wf} workflows · ${c.agents.length} agentes</span></div></div>
-      <span class="pill" style="justify-self:start">${c.plan}</span></button>`).join('')}</div>`);
-  document.querySelectorAll('.pick').forEach((el) => (el.onclick = () => { store.setItem('demo-company', el.dataset.id); render(); }));
-}
-
 const PAGES = {
   overview(c) {
-    return `${head('Overview', 'Estado de la instancia y de sus créditos.')}
-    <section class="card instance"><div class="top"><div class="cardHead">${ring(c.name, c.c, 'ACTIVE')}<div><div class="row"><h3 class="title" style="font-size:1.1rem">${esc(c.name)}</h3><span class="badge-online">Online</span></div>
-      <span class="mono">${c.id}.dal.addonai.biz · ${c.wf} workflows activos</span></div></div>
-      <div class="row"><a class="btn ghost" href="#/settings">Settings</a><a class="btn" href="#/agents">Open instance</a></div></div>
-      <details class="foot"><summary>Details</summary><div class="row" style="justify-content:space-between;margin-top:var(--space-2)"><span>${num(c.exec[0])} de ${num(c.exec[1])} ejecuciones</span><span>DAL Builder ${c.version} · <a href="#/docs">Release notes</a></span></div></details></section>
+    const card = (x) => `<section class="card instance"><div class="top"><div class="cardHead">${ring(x.name, x.c, 'ACTIVE')}<div><div class="row"><h3 class="title" style="font-size:1.1rem">${esc(x.name)}</h3><span class="badge-online">Online</span></div>
+      <span class="mono">${x.id}.dal.addonai.biz</span></div></div>
+      <div class="row"><a class="btn ghost" href="#/settings" data-pick="${x.id}">Ajustes</a><a class="btn" href="#/agents" data-pick="${x.id}">Abrir instancia</a></div></div>
+      <div class="facts"><span>${x.wf} workflows activos</span><span>${num(x.assistant[0])} créditos del asistente</span><span>${money(x.gateway[0])} de crédito Gateway</span></div>
+      <details class="foot"><summary>Detalles</summary><dl class="kv">${[['Estado', 'Online'], ['Plan', x.plan], ['Versión', x.version], ['Host', x.id + '.dal.addonai.biz'], ['Zona horaria', x.tz], ['Workflows activos', x.wf]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <div class="row" style="justify-content:space-between;margin-top:var(--space-3)"><span class="sub">Ejecuciones usadas</span><span class="sub">${num(x.exec[0])} de ${num(x.exec[1])}</span></div><div class="bar"><i style="width:${(x.exec[0] / x.exec[1]) * 100}%"></i></div></details></section>`;
+    return `${head('Resumen', 'Todas tus empresas.')}
+    <div class="stack">${COMPANIES.map(card).join('')}</div>
+    <p class="sub" style="margin:var(--space-4) 0 0">Créditos y actividad de ${esc(c.name)}</p>
     <div class="two"><section class="card"><div class="row" style="justify-content:space-between"><h3 class="title">Assistant credits</h3><a href="#/assistant">Manage</a></div><div class="big">${num(c.assistant[0])} <span class="sub">créditos</span></div></section>
       <section class="card"><div class="row" style="justify-content:space-between"><h3 class="title">Gateway credits</h3><a href="#/gateway">Manage</a></div><div class="big">${money(c.gateway[0])}</div></section></div>
     <section class="card"><h3 class="title">Recent activity</h3><div class="list">${c.activity.map((a, i) => `<div><span>${esc(a)}</span><small>hace ${i + 1} ${i ? 'días' : 'día'}</small></div>`).join('')}</div></section>`;
@@ -148,16 +143,75 @@ async function docs() {
   document.querySelector('.doc').innerHTML = res.ok ? md(await res.text()) : 'No se pudo cargar el documento.';
 }
 
+
+const ENVS = [['lowenv', 'Lowenv'], ['prod', 'Producción']];
+const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+const rnd = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function executions(env) {
+  const out = [];
+  COMPANIES.forEach((c, ci) => {
+    const r = rnd(ci * 977 + (env === 'prod' ? 31 : 7));
+    for (let d = 13; d >= 0; d--) {
+      const n = Math.round(r() * (env === 'prod' ? 9 : 4)) + 1;
+      for (let k = 0; k < n; k++) out.push({ org: ci, agent: c.agents[Math.floor(r() * c.agents.length)][0], ok: r() > 0.12, at: new Date(Date.UTC(2026, 11, 4, 12) - d * 864e5 - Math.floor(r() * 4e7)).toISOString(), ms: Math.round(400 + r() * 6000) });
+    }
+  });
+  return out;
+}
+const INS = { env: 'lowenv', line: 'all', view: 'executions', page: 1 };
+function chart(recs, lines) {
+  const days = [...new Set(recs.map((r) => r.at.slice(0, 10)))].sort();
+  const W = 900, H = 300, P = 36;
+  const series = lines.map((ci) => days.map((d) => recs.filter((r) => r.org === ci && r.at.slice(0, 10) === d).length));
+  const max = Math.max(1, ...series.flat());
+  const x = (i) => P + (i * (W - P * 2)) / Math.max(1, days.length - 1), y = (v) => H - P - (v / max) * (H - P * 2);
+  const grid = [0, 1, 2, 3, 4].map((g) => { const v = Math.round((max * g) / 4); return `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".15"/><text x="${P - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${v}</text>`; }).join('');
+  const xl = days.map((d, i) => (i % 2 ? '' : `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${d.slice(5)}</text>`)).join('');
+  const paths = lines.map((ci, k) => `<polyline fill="none" stroke="${COLORS[ci]}" stroke-width="2.5" points="${series[k].map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`).join('');
+  const legend = lines.map((ci) => `<span class="pill"><i style="background:${COLORS[ci]}"></i>${esc(COMPANIES[ci].name)}</span>`).join('');
+  return `<div class="row">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ejecuciones por día y empresa" style="width:100%;color:var(--color-text-secondary)">${grid}${xl}${paths}</svg>`;
+}
+function tableModel(recs) {
+  if (INS.view === 'daily') {
+    const m = new Map();
+    recs.forEach((r) => { const k = r.org + '|' + r.at.slice(0, 10); (m.get(k) || m.set(k, []).get(k)).push(r); });
+    return { cols: ['Empresa', 'Día', 'Ejecuciones', 'Fallidas', 'Tiempo medio'], rows: [...m.entries()].map(([k, g]) => { const [o, d] = k.split('|'); return [COMPANIES[o].name, d, g.length, g.filter((r) => !r.ok).length, Math.round(g.reduce((a, r) => a + r.ms, 0) / g.length) + ' ms']; }).sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0])) };
+  }
+  return { cols: ['Empresa', 'Agente', 'Estado', 'Inicio', 'Duración'], rows: [...recs].sort((a, b) => b.at.localeCompare(a.at)).map((r) => [COMPANIES[r.org].name, r.agent, r.ok ? 'Exitosa' : 'Fallida', r.at, r.ms + ' ms']) };
+}
+const csv = (cols, rows) => [cols, ...rows].map((r) => r.map((v) => { v = String(v); if (/^[=+\-@]/.test(v) && isNaN(Number(v))) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',')).join('\n');
+function insights() {
+  const lines = INS.line === 'all' ? COMPANIES.map((_, i) => i) : [Number(INS.line)];
+  const recs = executions(INS.env).filter((r) => lines.includes(r.org));
+  const { cols, rows } = tableModel(recs), size = 10, pages = Math.max(1, Math.ceil(rows.length / size));
+  INS.page = Math.min(Math.max(1, INS.page), pages);
+  const opt = (list, cur) => list.map(([v, l]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${l}</option>`).join('');
+  dashShell('insights', `${head('Insights', 'Ejecuciones por empresa.')}
+    <div class="row" style="align-items:flex-end;gap:var(--space-4)"><label class="field">Ambiente<select class="select" id="i-env">${opt(ENVS, INS.env)}</select></label>
+      <label class="field">Línea<select class="select" id="i-line">${opt([['all', 'Todas las empresas'], ...COMPANIES.map((c, i) => [i, c.name])], INS.line)}</select></label></div>
+    <section class="card">${chart(recs, lines)}</section>
+    <section class="card"><div class="row" style="justify-content:space-between;align-items:flex-end"><label class="field">Datos de la tabla<select class="select" id="i-view">${opt([['executions', 'Ejecuciones'], ['daily', 'Resumen diario']], INS.view)}</select></label><button class="btn ghost" id="i-dl">Descargar CSV</button></div>
+      <div style="overflow-x:auto"><table class="tbl"><thead><tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.slice((INS.page - 1) * size, INS.page * size).map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="row" style="justify-content:space-between"><span class="sub">${rows.length} filas</span><span class="row"><button class="btn ghost" id="i-prev" ${INS.page <= 1 ? 'disabled' : ''}>Anterior</button><span class="sub">Página ${INS.page} de ${pages}</span><button class="btn ghost" id="i-next" ${INS.page >= pages ? 'disabled' : ''}>Siguiente</button></span></div></section>`);
+  const on = (id, f) => (document.getElementById(id).onclick = f);
+  document.getElementById('i-env').onchange = (e) => { INS.env = e.target.value; INS.page = 1; insights(); };
+  document.getElementById('i-line').onchange = (e) => { INS.line = e.target.value; INS.page = 1; insights(); };
+  document.getElementById('i-view').onchange = (e) => { INS.view = e.target.value; INS.page = 1; insights(); };
+  on('i-prev', () => { INS.page--; insights(); }); on('i-next', () => { INS.page++; insights(); });
+  on('i-dl', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv(cols, rows)], { type: 'text/csv;charset=utf-8' })); a.download = `executions-${INS.env}-${INS.view}.csv`; a.click(); });
+}
+
 function render() {
   const route = (location.hash.replace(/^#\//, '') || 'login').split('/')[0];
   if (!authed()) return login();
   if (route === 'login') { location.hash = '#/overview'; return; }
   if (route === 'docs') return docs();
   const c = company();
+  if (route === 'insights') return insights();
   if (route === 'agents') return c ? agents(c) : (location.hash = '#/overview');
   const page = PAGES[route] ? route : 'overview';
-  if (!c) return needCompany(page, DASH.find(([k]) => k === page)[1]);
   dashShell(page, PAGES[page](c));
 }
+document.addEventListener('click', (e) => { const el = e.target.closest('[data-pick]'); if (el) store.setItem('demo-company', el.dataset.pick); });
 window.addEventListener('hashchange', render);
 render();
