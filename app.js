@@ -29,7 +29,7 @@ function login() {
     <label class="field">Correo<input class="input" type="email" placeholder="tu@empresa.com"></label>
     <label class="field">Contraseña<input class="input" type="password" placeholder="••••••••"></label>
     <button class="btn" style="justify-content:center">Entrar</button></form></div></div>`;
-  document.getElementById('f').onsubmit = (e) => { e.preventDefault(); store.setItem('demo-auth', '1'); location.hash = '#/overview'; };
+  document.getElementById('f').onsubmit = (e) => { e.preventDefault(); store.setItem('demo-auth', '1'); if (location.hash === '#/overview') render(); else location.hash = '#/overview'; };
 }
 
 function topBar(active, c) {
