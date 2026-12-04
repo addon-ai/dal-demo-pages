@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-C0FnF6B9.js";import{n as t}from"./jsx-runtime-D3F0h15I.js";var n=e(t(),1);function r(e,t,r=!0){let i=(0,n.useRef)(t);i.current=t,(0,n.useEffect)(()=>{let t=e.current;if(!r||!t)return;let n=e=>{e.target===t&&i.current()};return t.addEventListener(`click`,n),()=>{t.removeEventListener(`click`,n)}},[e,r])}export{r as t};
