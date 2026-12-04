@@ -1,0 +1,19 @@
+/* Workspace crossfade of /chat (Dividida / Chat / Lienzo, minimise). The helper in
+   features/chat/utils/viewTransition.ts names only the workspace and marks <html> for the length
+   of the transition, so the rest of the page is not part of it. Opacity only, 180ms, ease-out. */
+html[data-chat-vt]::view-transition-group(root),
+html[data-chat-vt]::view-transition-old(root),
+html[data-chat-vt]::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-chat-vt]::view-transition-group(chat-workspace) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--easing-in-out);
+}
+
+html[data-chat-vt]::view-transition-old(chat-workspace),
+html[data-chat-vt]::view-transition-new(chat-workspace) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--easing-brand);
+}

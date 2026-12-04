@@ -1,0 +1,104 @@
+/* ============================================================
+   DAL Builder — Layer 2: semantic tokens, LIGHT theme (default)
+   Text-muted and focus values are the WCAG AA-corrected ones
+   (the original prototype shipped with insufficient contrast).
+   Focus ring: navy in light (below) and green in dark (tokens.dark.css), never browser blue.
+   ============================================================ */
+
+:root {
+  /* UA form controls (selects, scrollbars) follow the active theme */
+  color-scheme: light;
+
+  /* Layer scale: TopBar 50 < FloatingTip 60 < popover 70 < skipLink 300 < SidePanel 500 < Modal 1000 < ConfirmDialog 1100 < Toast 2000 */
+  --z-popover: 70;
+
+  --color-accent: var(--color-green);
+  --color-accent-hover: #0ea863;
+  --color-accent-light: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --color-on-accent: var(--color-text-primary);
+
+  /* Marked favorite star (yellow, like a browser bookmark star) */
+  --color-favorite: #f5b400;
+
+  --color-text-primary: var(--color-blue-dark);
+  --color-text-secondary: var(--color-blue-light);
+  --color-text-muted: #4b7aa3;
+  --color-text-on-dark: #f1f5f9;
+
+  --color-border: #b9c9db;
+  --color-border-light: #eaf0f5;
+  --color-border-control: #4b7aa3;
+
+  --color-bg-page: #f8f9fa;
+  --color-bg-card: #faf9f9;
+  /* Opaque twin for UA popups: glass mode makes --color-bg-card translucent. */
+  --color-bg-card-solid: #faf9f9;
+  --color-surface-sidebar: #faf9f9;
+  --color-surface-sidebar-hover: #f0f4f8;
+  --color-surface-sidebar-active: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --color-surface-popover: #faf9f9;
+  --color-bg-raised: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --color-surface-tooltip: #163a65;
+  --color-table-row-alt: #f8f9fa;
+
+  --color-success: #12d27c;
+  --color-success-light: rgba(18, 210, 124, 0.1);
+  --color-success-hover: #16a34a;
+  --color-warning: #ef8b72;
+  --color-warning-light: rgba(239, 139, 114, 0.1);
+  --color-error: #c24233;
+  --color-error-light: rgba(194, 66, 51, 0.1);
+  --color-error-hover: #dc2626;
+  --color-on-error: #ffffff;
+
+  --color-badge-success-text: #15803d;
+  --color-badge-warning-text: #a16207;
+  --color-badge-error-text: #dc2626;
+  --color-badge-info-text: #1d4ed8;
+  --color-badge-neutral-bg: #f1f5f9;
+
+  --color-focus-ring: #163a65;
+  --shadow-focus: 0 0 0 3px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+
+  /* Charts (plan 13 §4): categorical order validated for CVD and 3:1 against the light card
+     (tests/unit/bundle/chartPalette.test.ts); sequential and diverging ramps of the heatmap. */
+  --chart-grid: #d0dce8;
+  --chart-axis: #4b7aa3;
+  --chart-color-1: #2563eb;
+  --chart-color-2: #b45309;
+  --chart-color-3: #0f9b6e;
+  --chart-color-4: #a855f7;
+  /* Results keeps its own chart colours (the canvas palette above is for the chat canvases). */
+  --results-chart-bar: var(--color-accent);
+  --results-chart-running: var(--color-blue-light);
+  --chart-seq-low: #dbe7fb;
+  --chart-seq-high: #1d4ed8;
+  --chart-div-neg: #b45309;
+  --chart-div-mid: #eef2f6;
+  --chart-div-pos: #1d4ed8;
+
+  /* Semantic typography: form field label / hint / error */
+  --font-label-size: var(--font-size-sm);
+  --font-label-weight: var(--font-weight-medium);
+  --font-label-color: var(--color-text-primary);
+  --font-hint-size: var(--font-size-xs);
+  --font-hint-color: var(--color-text-secondary);
+  --font-error-size: var(--font-size-xs);
+
+  --scrollbar-thumb: rgba(22, 58, 101, 0.25);
+  --scrollbar-thumb-hover: rgba(22, 58, 101, 0.45);
+
+  /* Terminal of the executor canvas: dark in both themes (spec 08 §3.2). */
+  --scr: #0f172a;
+  --scr-bar: #1e293b;
+  --scr-ink: #e2e8f0;
+  --scr-dim: #94a3b8;
+  --scr-err: #ef8b72;
+  --scr-ok: #3fe293;
+  --scr-warn: #f5c451;
+}

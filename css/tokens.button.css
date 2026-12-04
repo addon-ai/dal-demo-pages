@@ -1,0 +1,82 @@
+/* ============================================================
+   DAL Builder — Button tokens (3 layers). Ported from the
+   prototype's teal-to-green gradient. Resting AND hover keep
+   white text >= 4.5:1 on every stop of the gradient.
+   ============================================================ */
+
+/* Layer 1: primitive */
+:root {
+  --p-btn-cyan-base: #0a7c9b;
+  --p-btn-emerald-base: #047d5a;
+  --p-btn-cyan-hover: #086e8a;
+  --p-btn-emerald-hover: #036a4d;
+  --p-btn-white: #ffffff;
+  --p-btn-glow-cyan: rgba(6, 182, 212, 0.22);
+  --p-btn-glow-cyan-soft: rgba(8, 145, 178, 0.14);
+  --p-btn-glow-emerald-soft: rgba(5, 150, 105, 0.1);
+
+  /* Layer 2: semantic */
+  --btn-radius: var(--radius-full);
+  --control-radius: var(--radius-lg);
+
+  /* Layer 3: component */
+  /* "Enviar al agente" (code editor note): deep emerald with white text in light (>= 5:1). */
+  --btn-send-bg: linear-gradient(135deg, #087f55, #05694a);
+  --btn-send-bg-hover: linear-gradient(135deg, #06714b, #045a3f);
+  --btn-send-text: #ffffff;
+  --btn-send-shadow: 0 1px 3px rgba(5, 105, 74, 0.28);
+
+  --btn-primary-bg: linear-gradient(135deg, var(--p-btn-cyan-base), var(--p-btn-emerald-base));
+  --btn-primary-bg-hover: linear-gradient(
+    135deg,
+    var(--p-btn-cyan-hover),
+    var(--p-btn-emerald-hover)
+  );
+  --btn-primary-text: var(--p-btn-white);
+  --btn-primary-shadow: 0 1px 3px var(--p-btn-glow-cyan-soft);
+  --btn-primary-glow:
+    0 2px 8px var(--p-btn-glow-cyan-soft), 0 1px 3px var(--p-btn-glow-emerald-soft);
+  --input-border: var(--color-blue-light);
+  --input-radius: var(--control-radius);
+
+  /* Tonal roles of the builder bar: Save = solid green, Validate = blue tint, Results = violet tint.
+     Light-theme text on its tinted surface is >= 4.5:1; white on --btn-confirm-bg is 5.0:1. */
+  --btn-confirm-bg: #15803d;
+  --btn-confirm-bg-hover: #166534;
+  --btn-confirm-text: #ffffff;
+  --btn-info-fg: #1d4ed8;
+  --btn-info-fg-hover: #1e3a8a;
+  --btn-violet-fg: #6d28d9;
+  --btn-violet-fg-hover: #4c1d95;
+  --btn-green-fg: #137636;
+  --btn-green-fg-hover: #166534;
+  --btn-accent-fg: #0e7490;
+  --btn-accent-fg-hover: #155e75;
+  --btn-amber-fg: #b45309;
+  --btn-amber-fg-hover: #92400e;
+  --btn-red-fg: #b91c1c;
+  --btn-red-fg-hover: #991b1b;
+}
+
+[data-theme='dark'] {
+  /* Dark: bright mint gradient with dark text (>= 7.9:1), clearly different from the light one. */
+  --btn-send-bg: linear-gradient(135deg, #34e39a, #12d27c);
+  --btn-send-bg-hover: linear-gradient(135deg, #2ad48c, #0fbd6f);
+  --btn-send-text: #04251a;
+  --btn-send-shadow: 0 1px 6px rgba(18, 210, 124, 0.3);
+  --btn-primary-shadow: 0 1px 3px var(--p-btn-glow-cyan);
+  --input-border: var(--color-border-control);
+  --btn-confirm-bg-hover: #14532d;
+  --btn-info-fg: #93c5fd;
+  --btn-info-fg-hover: #bfdbfe;
+  --btn-violet-fg: #c4b5fd;
+  --btn-violet-fg-hover: #ddd6fe;
+  --btn-green-fg: #4ade80;
+  --btn-green-fg-hover: #86efac;
+  --btn-accent-fg: #67e8f9;
+  --btn-accent-fg-hover: #a5f3fc;
+  --btn-amber-fg: #fbbf24;
+  --btn-amber-fg-hover: #fde68a;
+  --btn-red-fg: #f87171;
+  --btn-red-fg-hover: #fca5a5;
+}

@@ -1,0 +1,108 @@
+/* ============================================================
+   DAL Builder — Layer 1: primitive tokens (raw scales, no theme)
+   Base: dal-web-app/src/styles/tokens.css, reconciled with the
+   prototype (dal-prototype-web-app/css/tokens.css).
+
+   Breakpoint contract (@media cannot use var()):
+     mobile  <=767px | tablet 768-1099px | laptop >=1100px | tv >=1920px
+   (aligned with the prototype; legacy 640/1024 queries in older files are pending migration)
+   Exception: the builder inspector switches column/drawer at 768/1280 (its own contract).
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --color-blue-dark: #163a65;
+  --color-blue-light: #477099;
+  --color-teal: #338a7b;
+  --color-green: #12d27c;
+  --color-green-deep: #0a8044;
+  --color-coral: #ef8b72;
+  --color-purple: #7c3aed;
+  --color-violet-soft: #a78bfa;
+
+  /* Typography */
+  --font-heading: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-primary: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Layout */
+  --header-height: 52px;
+  --logo-height: 28px;
+  --btn-min-height: 36px;
+  --color-scrim: rgba(15, 23, 42, 0.5);
+  --content-max-width: 1400px;
+  --content-padding: var(--space-6);
+
+  /* Radius, strokes */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+  --stroke-base: 2px;
+  --stroke-bold: 3px;
+
+  /* Easing / motion */
+  --easing-brand: cubic-bezier(0.23, 1, 0.32, 1);
+  --easing-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-enter: 200ms;
+  --transition-fast: 200ms var(--easing-brand);
+  --transition-base: 300ms var(--easing-brand);
+  --transition-slow: 400ms var(--easing-brand);
+
+  /* Builder panels */
+  --palette-width: 272px;
+  --palette-width-collapsed: 64px;
+  --sidebar-width: 352px;
+  --sidebar-width-collapsed: 64px;
+}
+
+/* TV tier (>=1920px): scale the whole size ramp together. */
+@media (min-width: 1920px) {
+  :root {
+    --content-max-width: 1600px;
+    --font-size-xs: 12px;
+    --font-size-sm: 13px;
+    --font-size-base: 16px;
+    --font-size-md: 17px;
+    --font-size-lg: 18px;
+    --font-size-xl: 23px;
+    --space-6: 28px;
+    --palette-width: 320px;
+    --sidebar-width: 400px;
+  }
+}
+
+/* Mobile: tighter page gutter. */
+@media (max-width: 767px) {
+  :root {
+    --content-padding: var(--space-4);
+  }
+}

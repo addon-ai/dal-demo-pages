@@ -1,0 +1,59 @@
+/* ============================================================
+   DAL Builder — Liquid Glass tokens, layer 1 (primitive). Semantic and component
+   layers: tokens.glass.css. Minimum surface alphas are WCAG-measured: do not lower them
+   without re-measuring.
+   ============================================================ */
+
+/* Layer 1: primitive */
+:root {
+  --p-glass-white-97: rgba(250, 249, 249, 0.97);
+  --p-glass-white-92: rgba(250, 249, 249, 0.92);
+  --p-glass-white-90: rgba(250, 249, 249, 0.9);
+  --p-glass-white-84: rgba(250, 249, 249, 0.84);
+  --p-glass-white-62: rgba(250, 249, 249, 0.62);
+  --p-glass-white-78: rgba(250, 249, 249, 0.78);
+  --p-glass-white-68: rgba(250, 249, 249, 0.68);
+  --p-glass-white-56: rgba(250, 249, 249, 0.56);
+  --p-glass-white-22: rgba(255, 255, 255, 0.22);
+  --p-glass-white-40: rgba(255, 255, 255, 0.4);
+  --p-glass-white-14: rgba(255, 255, 255, 0.14);
+  --p-glass-white-08: rgba(255, 255, 255, 0.08);
+  --p-glass-white-04: rgba(255, 255, 255, 0.04);
+  --p-glass-white-00: rgba(255, 255, 255, 0);
+  --p-glass-white-55: rgba(250, 249, 249, 0.55);
+  --p-glass-card-edge-light: rgba(208, 220, 232, 0.6);
+  --p-glass-card-edge-dark: rgba(51, 65, 85, 0.6);
+  --p-glass-card-edge-soft-light: rgba(234, 240, 245, 0.6);
+  --p-glass-card-edge-soft-dark: rgba(30, 41, 59, 0.6);
+  --p-glass-slate-55: rgba(30, 41, 59, 0.55);
+  --p-glass-slate-97: rgba(30, 41, 59, 0.97);
+  --p-glass-slate-94: rgba(30, 41, 59, 0.94);
+  --p-glass-slate-92: rgba(30, 41, 59, 0.92);
+  --p-glass-slate-84: rgba(30, 41, 59, 0.84);
+  --p-glass-slate-66: rgba(30, 41, 59, 0.66);
+  --p-glass-slate-72: rgba(30, 41, 59, 0.72);
+  --p-glass-ink-28: rgba(22, 58, 101, 0.28);
+  --p-glass-ink-18: rgba(22, 58, 101, 0.18);
+  --p-glass-black-45: rgba(0, 0, 0, 0.45);
+  --p-glass-black-20: rgba(0, 0, 0, 0.2);
+  --p-glass-ink-10: rgba(22, 58, 101, 0.1);
+  --p-glass-ink-14: rgba(22, 58, 101, 0.14);
+  --p-glass-ink-06: rgba(22, 58, 101, 0.06);
+  --p-glass-black-40: rgba(0, 0, 0, 0.4);
+  --p-glass-black-30: rgba(0, 0, 0, 0.3);
+  --p-glass-orb-green-light: rgba(18, 210, 124, 0.36);
+  --p-glass-orb-blue-light: rgba(75, 122, 163, 0.34);
+  --p-glass-orb-violet-light: rgba(167, 139, 250, 0.3);
+  --p-glass-orb-green-dark: rgba(18, 210, 124, 0.16);
+  --p-glass-orb-blue-dark: rgba(71, 112, 153, 0.3);
+  --p-glass-orb-violet-dark: rgba(124, 58, 237, 0.2);
+  --p-glass-base-light-a: #e4edf5;
+  --p-glass-base-light-b: #f4f7f9;
+  --p-glass-base-light-c: #e6f2ec;
+  --p-glass-base-dark-a: #0b1220;
+  --p-glass-base-dark-b: #0f172a;
+  --p-glass-base-dark-c: #0a1522;
+  --p-glass-blur: 14px;
+  --p-glass-saturate: 1.4;
+  --p-glass-scrim-blur: 10px;
+}
