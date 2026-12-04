@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-C0FnF6B9.js";import{n as t}from"./jsx-runtime-D3F0h15I.js";var n=e(t(),1);function r(e){(0,n.useEffect)(()=>{e.current&&(e.current.tabIndex=0)})}export{r as t};

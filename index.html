@@ -1,18 +1,82 @@
-<!DOCTYPE html>
-<html lang="es" data-theme="dark" data-glass="on">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DAL Builder - demo</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body data-backdrop="on">
-  <div id="app"></div>
-  <script src="app.js"></script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="img-src &#39;self&#39; data: blob: https:; media-src &#39;self&#39; blob:">
+
+    <meta charset="UTF-8" />
+    <script>
+      // OAuth callback: its address holds a code, so nothing it loads may send it as a referrer.
+      if (/^\/oauth\/callback\/*$/.test(location.pathname)) {
+        var referrer = document.createElement('meta');
+        referrer.name = 'referrer';
+        referrer.content = 'no-referrer';
+        document.head.appendChild(referrer);
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/dal-demo-pages/favicon.svg" />
+    <meta name="theme-color" content="#faf9f9" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DAL Builder</title>
+
+    <!-- Anti-FOUC: set data-theme / data-glass before first paint -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('dal-web-app-builder.theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#1e293b' : '#faf9f9');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        try {
+          // Glass is ON by default; only an explicit "false" turns it off.
+          if (localStorage.getItem('dal-web-app-builder.glass') !== 'false') {
+            document.documentElement.setAttribute('data-glass', 'on');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-glass', 'on');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <script type="module" crossorigin src="/dal-demo-pages/assets/index-8M0z0fER.js"></script>
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/rolldown-runtime-C0FnF6B9.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/jsx-runtime-D3F0h15I.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/useTranslation-NPkZ2YzM.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/link-Bfy9UoTg.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/Match-CVP-moPR.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/useParams-BdoYmFKv.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/removable-BLcnQJlA.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/paths-4VK5f85G.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/query-BnC4NzX0.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/safeLocalStorage-BaJOi-9S.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/featureFlags-Bz16hFOI.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/cx-SJsoOVwg.js">
+    <link rel="modulepreload" crossorigin href="/dal-demo-pages/assets/Icon-CnkLZUEI.js">
+    <link rel="stylesheet" crossorigin href="/dal-demo-pages/assets/Icon-BAiS0Q56.css">
+    <link rel="stylesheet" crossorigin href="/dal-demo-pages/assets/index-DmOwirB4.css">
+    <meta name="app-prefetch" content="/dal-demo-pages/assets/AppShell-DuGddUXj.js,/dal-demo-pages/assets/AppShell-ChAnZgi8.css,/dal-demo-pages/assets/LiveRegion-BqkDIXje.js,/dal-demo-pages/assets/LiveRegion-DGPw3X_Y.css,/dal-demo-pages/assets/auth-DIv6iNWl.js,/dal-demo-pages/assets/auth-9RrnO3e8.css,/dal-demo-pages/assets/Badge-J2zW4P_6.js,/dal-demo-pages/assets/Badge-B7zwxSxF.css,/dal-demo-pages/assets/useToastStore-JOBlrWxP.js,/dal-demo-pages/assets/useToastStore-BtYwRGJo.css,/dal-demo-pages/assets/useGlassStore-DoYEFxRZ.js,/dal-demo-pages/assets/container-ey4aNJuP.js,/dal-demo-pages/assets/BackToTopButton-BwDleRZi.js,/dal-demo-pages/assets/BackToTopButton-DUvLm3Hc.css,/dal-demo-pages/assets/agents-yAWAfK-Z.js,/dal-demo-pages/assets/agents-NoAdMMCI.css,/dal-demo-pages/assets/ToggleSwitch-CnMPHxNU.js,/dal-demo-pages/assets/ToggleSwitch-1u57fFfT.css,/dal-demo-pages/assets/SidePanel-BxNjIuXS.js,/dal-demo-pages/assets/SidePanel-BkdfEmRJ.css,/dal-demo-pages/assets/copyText-BZaF8bHj.js,/dal-demo-pages/assets/PageLoader-Cr94tIDJ.js,/dal-demo-pages/assets/PageLoader-BFwiNgH8.css,/dal-demo-pages/assets/number-CjGG5NxW.js,/dal-demo-pages/assets/number-L2MG062w.css">
+    <script>(function(h){var l=null;try{l=localStorage.getItem('dal-web-app-builder.language')}catch(e){}
+if(l!=='en'&&l!=='es'){l=String(navigator.language||'').slice(0,2).toLowerCase()==='es'?'es':'en'}
+var a=document.createElement('link');a.rel='prefetch';a.href=h[l];document.head.append(a)})({"en":"/dal-demo-pages/assets/resourcesEn-DMHCXflq.js","es":"/dal-demo-pages/assets/resourcesEs-PDn1UUyW.js"})</script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

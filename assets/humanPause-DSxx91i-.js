@@ -1,0 +1,1 @@
+var e=e=>e.trim().toLowerCase(),t=new Set([`root`,`supervisor`]);function n(n,r){let i=n.requiredRoles.filter(e=>e.trim()!==``);if(i.length===0||r.length===0)return null;let a=new Set(r.map(e));return[...a].some(e=>t.has(e))||i.some(t=>a.has(e(t)))?null:i[0]??null}export{n as t};

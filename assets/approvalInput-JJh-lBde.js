@@ -1,0 +1,1 @@
+import{a as e,i as t,l as n}from"./decision-Cy1yyYoB.js";var r=new Set([`string`,`integer`,`ids`]);function i(t){if(!e(t))return null;let i=n(t.key),a=n(t.kind);return!i||!a||!r.has(a)?null:{key:i,kind:a,label:n(t.label)??i}}var a=(e,n)=>e?[{key:e.key,type:e.kind,label:e.label}]:t(n);export{i as n,a as t};

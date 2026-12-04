@@ -1,0 +1,1 @@
+function e(e,t,n){return!e||!t||e===t?t:Object.fromEntries(Object.entries(t).filter(([t,r])=>!(n.includes(t)&&e[t]===r)))}export{e as t};

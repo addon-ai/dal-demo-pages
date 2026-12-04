@@ -1,0 +1,1 @@
+function e(e,t,n){let r=!1;for(let i of t){let t=(e.get(i.from)??0)+1;t>(e.get(i.to)??0)&&t<n&&(e.set(i.to,t),r=!0)}return r}function t(t,n){let r=new Set(t),i=n.filter(e=>r.has(e.from)&&r.has(e.to)&&e.from!==e.to),a=new Map(t.map(e=>[e,0])),o=0;for(;o<t.length&&e(a,i,t.length);)o+=1;return a}export{t};
