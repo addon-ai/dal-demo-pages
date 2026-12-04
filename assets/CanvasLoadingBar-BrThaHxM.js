@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-D3F0h15I.js";import{t}from"./cx-SJsoOVwg.js";import{r as n}from"./PageLoader-Cr94tIDJ.js";import"./number-DceybcOg.js";var r={bar:`_bar_15id7_2`},i=e();function a({phrase:e,state:a=`working`,className:o}){return(0,i.jsxs)(`output`,{className:t(r.bar,o),"aria-busy":`true`,children:[(0,i.jsx)(n,{state:a}),e]})}export{a as t};
